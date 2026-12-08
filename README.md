@@ -1,6 +1,6 @@
 # ligplot2d
 
-[![ci](https://github.com/polyketide/ligplot2d/actions/workflows/ci.yml/badge.svg)](https://github.com/polyketide/ligplot2d/actions/workflows/ci.yml)
+[![ci](https://github.com/polyketide/ligplot2d/actions/workflows/ci.yml/badge.svg)](https://github.com/polyketide/ligplot2d/actions/workflows/ci.yml) [![webapp](https://img.shields.io/badge/Web_App-Live_(Zero--Install_·_EN%2F日本語)-2563eb)](https://polyketide.github.io/ligplot2d/)
 
 Scriptable, offline **LigPlot-style 2D protein–ligand interaction diagrams** as editable SVG (plus a
 machine-readable `.contacts.tsv` table) built on `gemmi`, `RDKit`, `NumPy`, and `SciPy`.
@@ -24,6 +24,18 @@ ligplot2d examples/8X3X.cif.gz --ligand ENO --chain A \
 ```
 
 ![ligplot2d CLI terminal run screenshot](examples/demo/terminal_demo.png)
+
+
+### Interactive HTML: Choose Mode A (Browser) or Mode B (CLI `--html`)
+
+- **Mode A (Zero-Install Browser App)**: **[▶ Open Interactive Browser Viewer (`https://polyketide.github.io/ligplot2d/`)](https://polyketide.github.io/ligplot2d/)** — zero-install interactive browser inspector with `EN / 日本語` toggle.
+- **Mode B (Offline Single-File HTML from CLI)**: generate a zero-CDN standalone interactive file ([`examples/demo/8X3X_ENO_report.html`](examples/demo/8X3X_ENO_report.html)) for local review or automated pipelines:
+
+```bash
+ligplot2d examples/8X3X.cif.gz --ligand ENO --chain A --smiles "OC(=O)C(O)=Cc1ccc(O)cc1" -o examples/demo/8X3X_ENO_demo.svg --html examples/demo/8X3X_ENO_report.html
+```
+
+![ligplot2d interactive browser web app preview](examples/demo/webapp_preview.png)
 
 ## Why
 

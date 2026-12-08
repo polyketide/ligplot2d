@@ -1525,6 +1525,7 @@ def _main(argv=None):
                     help="chemistry of a cofactor / modified residue next to the ligand (repeatable)")
     ap.add_argument("--smiles", help="ligand SMILES → bond orders + donor/acceptor roles")
     ap.add_argument("-o", "--out", required=True, help="output .svg")
+    ap.add_argument("--html", help="optional standalone interactive HTML output path")
     ap.add_argument("--png", action="store_true")
     ap.add_argument("--hb-max", type=float, default=3.35)
     ap.add_argument("--hb-angle", type=float, default=90.0)
@@ -1561,6 +1562,12 @@ def _main(argv=None):
                         title=a.title, caption=a.caption, footer=not a.no_footer, png=a.png)
     brief = {k: v for k, v in r.items() if k not in ("interactions", "rejected", "near_misses", "clashes")}
     brief["n_rejected"], brief["n_near_misses"] = len(r.get("rejected", [])), len(r.get("near_misses", []))
+    if a.html and r.get("ok"):
+        from pathlib import Path as _P
+        from .html_report import parse_contacts_tsv, render_ligplot_html
+        _svg = _P(a.out).read_text(encoding="utf-8")
+        _tsv = _P(r["table"]).read_text(encoding="utf-8") if r.get("table") and _P(r["table"]).is_file() else ""
+        _P(a.html).write_text(render_ligplot_html([{"id": a.ligand or "ligand", "label_en": a.ligand or "Ligand", "label_ja": a.ligand or "リガンド", "svg": _svg, "contacts": parse_contacts_tsv(_tsv)}], standalone=True), encoding="utf-8")
     print(json.dumps(brief, ensure_ascii=False, indent=1))
     return 0 if r.get("ok") else 1
 
