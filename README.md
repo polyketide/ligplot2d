@@ -10,6 +10,21 @@ machine-readable `.contacts.tsv` table) built on `gemmi`, `RDKit`, `NumPy`, and 
 > LigPlot+ and does not run HBPLUS. Figures generated here should be cited as LigPlot-style diagrams drawn
 > with `ligplot2d` with explicit cutoffs.
 
+## Quick Demo (Input → Command → Output)
+
+| Step | Clickable sample file(s) | Format & contents |
+| :--- | :--- | :--- |
+| **Input** | [`examples/8X3X.cif.gz`](examples/8X3X.cif.gz) | Public X-ray mmCIF structure (`BbmA–ThDP–ENO`, chain `A`) + ligand SMILES `OC(=O)C(O)=Cc1ccc(O)cc1` |
+| **Runner** | [`examples/demo/run_demo.sh`](examples/demo/run_demo.sh) | Reproducible CLI diagram & contact-table script |
+| **Output** | [`examples/demo/8X3X_ENO_demo.svg`](examples/demo/8X3X_ENO_demo.svg) · [`examples/demo/8X3X_ENO_demo.contacts.tsv`](examples/demo/8X3X_ENO_demo.contacts.tsv) | Editable 2D interaction SVG (`0` hard overlaps, `0` crossings) + machine-readable H-bond / hydrophobic contact TSV |
+
+```bash
+ligplot2d examples/8X3X.cif.gz --ligand ENO --chain A \
+  --smiles "OC(=O)C(O)=Cc1ccc(O)cc1" --style combined -o examples/demo/8X3X_ENO_demo.svg
+```
+
+![ligplot2d CLI terminal run screenshot](examples/demo/terminal_demo.png)
+
 ## Why
 
 - **Fully scriptable & offline**: runs in batch pipelines over local PDB/mmCIF complexes or docked SDF

@@ -1,0 +1,20 @@
+status	type	chain	resn	resi	res_atom	lig_atom	distance	reason
+drawn	hbond	A	GLN	488	OE1	O3	2.72	
+drawn	hbond	A	ARG	556	NH1	O1	2.74	
+drawn	hbond	B	GLY	27	N	O4	3.19	
+drawn	hbond	B	HOH	745	O	O4	3.26	
+drawn	hydrophobic	A	LEU	480	CB	C3	3.88	
+drawn	hydrophobic	A	VAL	481	CG2	C5	3.62	
+drawn	hydrophobic	A	VAL	481	CA	C5	3.78	
+drawn	hydrophobic	A	VAL	481	CA	C6	3.89	
+drawn	hydrophobic	A	TPP	601	C2	C2	3.5	
+drawn	hydrophobic	A	TPP	601	C2	C3	3.77	
+drawn	hydrophobic	B	GLY	27	CA	C6	3.65	
+drawn	hydrophobic	B	GLY	27	CA	C5	3.75	
+drawn	hydrophobic	B	GLY	27	CA	C7	3.85	
+drawn	hydrophobic	B	MET	30	CG	C6	3.58	
+drawn	hydrophobic	B	MET	30	SD	C6	3.87	
+rejected	hbond	A	TPP	601	N3	O4	3.21	antecedent angle 74° < 90°
+near_miss	hbond	A	ARG	556	NH2	O1	3.59	distance > 3.35 Å
+near_miss	hbond	B	GLY	27	N	O2	3.53	distance > 3.35 Å
+near_miss	hbond	B	HOH	745	O	O2	3.36	distance > 3.35 Å
